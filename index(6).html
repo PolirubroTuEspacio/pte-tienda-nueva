@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polirubro Tu Espacio</title>
+<style>
+body{margin:0;background:#eef9ff;font:16px Arial;color:#17324d}
+header,footer{background:#0284c7;color:white;padding:24px;text-align:center}
+h2{margin:15px}
+nav{background:#ffdf40;padding:14px;text-align:center;font-weight:bold}
+input,select,button{padding:12px;margin:5px;border:1px solid #ccc;border-radius:8px;font:inherit}
+button{background:#0284c7;color:white;cursor:pointer}
+#lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;padding:15px}
+article,section{background:white;padding:16px;border-radius:12px}
+article{display:flex;flex-direction:column;justify-content:space-between}
+section{margin:15px}footer a{color:white}
+</style>
+</head>
+<body>
+<header><h1>Polirubro Tu Espacio</h1>Todo en un solo lugar</header>
+<nav>Precios para todos los bolsillos</nav>
+<h2>Catálogo</h2><p style="margin:15px">Precios de referencia. Consultá precio actualizado y disponibilidad antes de comprar.</p>
+<input id="b" placeholder="Buscar productos">
+<select id="cat"><option value="">Todas las categorías</option></select>
+<div id="lista"></div>
+<section><h2>Mi pedido</h2><div id="pedido"></div>
+<button id="enviar">Enviar pedido por WhatsApp</button>
+<p>Precios y disponibilidad sujetos a confirmación.</p></section>
+<footer>Barrio Cooperativa Los Andes · Manzana 28 · Lote 8 · Córdoba Capital<br>
+<a href="https://www.google.com/maps/search/?api=1&query=-31.4437945,-64.1294869">Cómo llegar</a></footer>
+<script>
+const p=[
+['Ventilador de pie 3 en 1 18 pulgadas',48700,'Ventilación'],
+['Luces navideñas redondas multicolor',19700,'Navidad'],
+['Luces navideñas cilíndricas multicolor',19700,'Navidad'],
+['Luces navideñas huevo multicolor',19700,'Navidad'],
+['Guirnalda LED 10 broches',3900,'Iluminación'],
+['Guirnalda LED esferas cálidas',3500,'Iluminación'],
+['Cortina LED lunas y estrellas',16900,'Iluminación'],
+['Cortina LED cálida con esferas',31000,'Navidad'],
+['Cortina LED multicolor 10 esferas',31000,'Navidad'],
+['Cortina LED esferas navideñas',30900,'Navidad'],
+['Alfombra infantil 27 piezas',27900,'Juguetería'],
+['Juguete de agua M416',23800,'Juguetería'],
+['Antiparras unicornio Base X Splash',2500,'Juguetería'],
+['Aro básquet Spider-Man',8500,'Juguetería'],
+['Batimóvil a batería',384400,'Juguetería'],
+['Auto radio control AB-14981',6000,'Juguetería'],
+['Auto radio control Go Speed',16300,'Juguetería'],
+['Auto radio control Turbo Monter',14000,'Juguetería'],
+['Auto control remoto CX-88',15300,'Juguetería'],
+['Bombuchas 111 piezas',2500,'Juguetería'],
+['Bombuchas 37 piezas',1200,'Juguetería'],
+['Burbujero M2-20X30',20700,'Juguetería'],
+['Burbujero QB-502Y',7900,'Juguetería'],
+['Burbujero Bubble Wand',8900,'Juguetería'],
+['Burbujero flor',15500,'Juguetería'],
+['Burbujero unicornio',8900,'Juguetería'],
+['Burbujero unicornio / astronauta',7900,'Juguetería'],
+['Burbujero 603',7400,'Juguetería'],
+['Burbujero BG11',7400,'Juguetería']
+];
+const $=id=>document.getElementById(id),c={},money=n=>'$'+n.toLocaleString('es-AR');
+for(const k of new Set(p.map(x=>x[2])))$('cat').add(new Option(k,k));
+function ver(){$('lista').innerHTML='';p.forEach((x,i)=>{if(!x[0].toLowerCase().includes($('b').value.toLowerCase())||($('cat').value&&$('cat').value!==x[2]))return;$('lista').innerHTML+='<article><strong>'+x[0]+'</strong><h3>'+money(x[1])+'</h3><button onclick="sumar('+i+')">Agregar al pedido</button></article>'})}
+function sumar(i){c[i]=(c[i]||0)+1;actualizar()}
+function quitar(i){if(--c[i]<=0)delete c[i];actualizar()}
+function total(){return Object.keys(c).reduce((s,i)=>s+p[i][1]*c[i],0)}
+function actualizar(){$('pedido').innerHTML=Object.keys(c).map(i=>'<p>'+c[i]+' × '+p[i][0]+' — '+money(c[i]*p[i][1])+' <button onclick="quitar('+i+')">Quitar uno</button></p>').join('')+'<strong>Total: '+money(total())+'</strong>'}
+$('enviar').onclick=()=>{
+  if(!Object.keys(c).length){alert('Agregá algún producto');return}
+  const msg='Hola Polirubro Tu Espacio, quiero consultar este pedido:\n'+Object.keys(c).map(i=>c[i]+' x '+p[i][0]+' - '+money(c[i]*p[i][1])).join('\n')+'\nTotal estimado: '+money(total())+'\n¿Me confirman precio y disponibilidad?';
+  location.href='https://wa.me/5493512459537?text='+encodeURIComponent(msg);
+};
+$('b').addEventListener('input',ver);
+$('cat').addEventListener('change',ver);
+ver();
+actualizar();
+</script>
+</body>
+</html>

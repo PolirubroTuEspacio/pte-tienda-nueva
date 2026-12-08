@@ -1,0 +1,19 @@
+{
+  "name": "pte-tienda-nueva",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-07",
+  "build": {
+    "command": "mkdir -p public && cp index.html public/index.html"
+  },
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "pte-productos",
+      "database_id": "d90851ef-b9a4-4bc7-955b-007926a9a90c"
+    }
+  ]
+}
